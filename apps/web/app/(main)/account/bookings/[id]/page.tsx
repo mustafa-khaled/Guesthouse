@@ -183,7 +183,7 @@ export default function BookingDetailPage() {
         <aside className="md:col-span-5">
           {canCancel ? (
             <div className="space-y-4">
-              <section className="border-line rounded-[4px] border p-5">
+              <section className="border-line rounded-[14px] border p-5">
                 <h2 className="font-serif text-xl leading-snug">Change dates</h2>
                 <p className="text-muted mt-1.5 text-sm leading-relaxed">
                   Subject to availability. Leave a field blank to keep it as is.
@@ -225,7 +225,7 @@ export default function BookingDetailPage() {
                 </div>
               </section>
 
-              <section className="border-danger/20 bg-danger-tint/40 rounded-[4px] border p-5">
+              <section className="border-danger/20 bg-danger-tint/40 rounded-[14px] border p-5">
                 <h2 className="text-danger font-serif text-lg leading-snug">Cancel this stay</h2>
                 <p className="text-danger/80 mt-1.5 text-sm leading-relaxed">
                   Free cancellation applies up to 48 hours before arrival. After that, the policy on

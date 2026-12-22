@@ -324,7 +324,7 @@ export default function AdminPropertyDetailPage({ params }: { params: Promise<{ 
               {(current.images ?? []).map((image, index) => (
                 <li
                   key={`${image.url}-${index}`}
-                  className="border-line flex items-center justify-between gap-3 rounded-[4px] border px-3 py-2.5 text-sm"
+                  className="border-line flex items-center justify-between gap-3 rounded-[14px] border px-3 py-2.5 text-sm"
                 >
                   <span className="text-muted truncate font-mono text-xs">{image.url}</span>
                   {image.isPrimary && (

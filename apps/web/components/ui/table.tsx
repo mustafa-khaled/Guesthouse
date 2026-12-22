@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 
 export function Table({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="border-line w-full overflow-auto rounded-[4px] border">
+    <div className="border-line bg-raised w-full overflow-auto rounded-[16px] border shadow-[var(--shadow-soft)]">
       <table className={cn('w-full caption-bottom text-sm', className)} {...props} />
     </div>
   );
@@ -14,7 +14,7 @@ export function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn('border-line bg-raised sticky top-0 z-10 border-b', className)}
+      className={cn('border-line bg-surface sticky top-0 z-10 border-b', className)}
       {...props}
     />
   );
@@ -40,7 +40,7 @@ export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTable
   return (
     <tr
       className={cn(
-        'border-line hover:bg-brand-soft/30 border-b transition-colors duration-150',
+        'border-line/70 hover:bg-brand-soft/35 border-b transition-colors duration-150',
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTa
   return (
     <th
       className={cn(
-        'text-muted h-11 px-4 text-left align-middle text-[11px] font-medium uppercase tracking-[0.1em]',
+        'text-muted h-10 px-4 text-left align-middle text-[11px] font-semibold uppercase tracking-[0.08em]',
         className,
       )}
       {...props}
@@ -61,7 +61,9 @@ export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTa
 }
 
 export function TableCell({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn('text-ink tabular p-4 align-middle text-sm', className)} {...props} />;
+  return (
+    <td className={cn('text-ink tabular px-4 py-3.5 align-middle text-sm', className)} {...props} />
+  );
 }
 
 export function TableCaption({

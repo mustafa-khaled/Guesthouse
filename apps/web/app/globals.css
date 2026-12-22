@@ -2,8 +2,8 @@
 @import './home-design.css';
 
 /* ------------------------------------------------------------------
-   Typefaces — self-hosted, latin subset
-   Newsreader (display) + Instrument Sans (UI)
+   Typeface — self-hosted Instrument Sans (display + UI)
+   Newsreader kept loaded for legacy utility fallbacks only
 ------------------------------------------------------------------- */
 @font-face {
   font-family: 'Instrument Sans';
@@ -13,57 +13,62 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/newsreader-latin.woff2') format('woff2');
-  font-weight: 400 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/newsreader-latin-italic.woff2') format('woff2');
-  font-weight: 400 500;
-  font-style: italic;
-  font-display: swap;
-}
-
 /* ------------------------------------------------------------------
-   Brand tokens
+   Design System Tokens — Serene Stays (Warm Architectural Palette)
+   Canvas:    #F0EFEF (default app background)
+   Surface:   #F6F6F6 (soft panels / subtle cards)
+   Raised:    #FFFFFF (inputs, popovers, lifted cards)
+   Ink/Dark:  #252525 (primary ink, dark bands, footer)
+   Line:      #CCCCCC (hairlines, dividers, inactive controls)
+   Sandstone: #C9BEB3 (strong borders, warm muted accents, arrows)
+   Camel:     #C49C74 (primary brand fills, accents, dark-band highlights)
 ------------------------------------------------------------------- */
 :root {
+  --bg: #f0efef;
   --surface: #f6f6f6;
   --surface-raised: #ffffff;
+  --surface-dark: #252525;
+  --surface-dark-deep: #1e1e1e;
+  --surface-dark-line: rgb(204 204 204 / 0.16);
+
   --brand: #c49c74;
   --brand-deep: #b0885e;
-  --brand-soft: #f5efe8;
+  --brand-soft: #efe8e0;
   --brand-text: #885b2d;
+
   --ink: #252525;
-  --ink-muted: #6e6862;
+  --ink-muted: #66605a;
+  --ink-on-dark: #f6f6f6;
+  --ink-muted-on-dark: #c9beb3;
+
   --line: #cccccc;
   --line-strong: #c9beb3;
 
   --success: #2f5a3d;
-  --success-tint: #edf4ea;
+  --success-tint: #e8f1e6;
   --warning: #855b14;
-  --warning-tint: #faf2e3;
+  --warning-tint: #f8efd9;
   --danger: #8a3830;
-  --danger-tint: #faebe8;
+  --danger-tint: #f8e7e4;
   --info: #35566b;
-  --info-tint: #eaf1f5;
+  --info-tint: #e5eef3;
 
   --focus: #c49c74;
-  --radius: 4px;
-  --shadow-soft: 0 1px 2px rgb(37 37 37 / 0.05), 0 10px 30px -18px rgb(37 37 37 / 0.25);
-  --shadow-lift: 0 2px 4px rgb(37 37 37 / 0.06), 0 24px 50px -28px rgb(37 37 37 / 0.32);
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-soft: 0 1px 2px rgb(37 37 37 / 0.04), 0 8px 24px -16px rgb(37 37 37 / 0.22);
+  --shadow-lift: 0 4px 12px rgb(37 37 37 / 0.06), 0 20px 42px -24px rgb(37 37 37 / 0.28);
+  --shadow-notch: 0 8px 22px -4px rgb(37 37 37 / 0.2);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Legacy aliases — keeps older screens working during the migration */
-  --matcha-surface: var(--surface);
+  /* Legacy aliases — keeps older screens compatible */
+  --matcha-surface: var(--bg);
   --matcha-section: var(--brand-soft);
   --matcha-brand: var(--brand);
-  --matcha-brand-medium: #c9beb3;
+  --matcha-brand-medium: var(--line-strong);
   --matcha-heading: var(--ink);
   --matcha-body: var(--ink-muted);
   --matcha-border: var(--line);
@@ -72,15 +77,26 @@
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-canvas: var(--bg);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-raised: var(--surface-raised);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-deep: var(--surface-dark-deep);
+  --color-dark: var(--surface-dark);
+  --color-dark-line: var(--surface-dark-line);
+
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-brand-soft: var(--brand-soft);
   --color-brand-text: var(--brand-text);
+
   --color-ink: var(--ink);
   --color-muted: var(--ink-muted);
+  --color-ink-dark: var(--ink-on-dark);
+  --color-muted-dark: var(--ink-muted-on-dark);
+
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
 
@@ -94,33 +110,36 @@
   --color-info-tint: var(--info-tint);
 
   /* Legacy colour utilities */
-  --color-matcha-surface: var(--surface);
+  --color-matcha-surface: var(--bg);
   --color-matcha-section: var(--brand-soft);
   --color-matcha-brand: var(--brand);
-  --color-matcha-brand-medium: #c9beb3;
+  --color-matcha-brand-medium: var(--line-strong);
   --color-matcha-heading: var(--ink);
   --color-matcha-body: var(--ink-muted);
   --color-matcha-border: var(--line);
   --color-matcha-white: var(--surface-raised);
 
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-serif: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --text-display: clamp(2.75rem, 6.2vw, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.025em;
-  --text-display--font-weight: 400;
+  --text-display: clamp(2.25rem, 5.2vw, 4.5rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
 
-  --text-title: clamp(2rem, 3.8vw, 3.5rem);
-  --text-title--line-height: 1.06;
-  --text-title--letter-spacing: -0.02em;
-  --text-title--font-weight: 400;
+  --text-title: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 600;
 
-  --text-heading: clamp(1.5rem, 2.2vw, 2rem);
-  --text-heading--line-height: 1.15;
-  --text-heading--letter-spacing: -0.01em;
+  --text-heading: clamp(1.25rem, 2vw, 1.75rem);
+  --text-heading--line-height: 1.18;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 600;
 
-  --radius-card: 4px;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-card: var(--radius-card);
   --shadow-card: var(--shadow-soft);
   --ease-soft: var(--ease-soft);
 }
@@ -130,12 +149,14 @@
 ------------------------------------------------------------------- */
 @layer base {
   html {
+    background-color: var(--bg);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
-    background-color: var(--surface);
+    background-color: var(--bg);
     color: var(--ink);
     font-family:
       'Instrument Sans',
@@ -149,6 +170,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   h1,
@@ -158,11 +180,11 @@
   h5,
   h6 {
     color: var(--ink);
-    font-family: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
-    font-weight: 500;
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
-  /* Native controls inherit the warm palette */
   ::selection {
     background: var(--brand-soft);
     color: var(--ink);
@@ -174,7 +196,7 @@
   }
 
   dialog::backdrop {
-    background: rgb(37 37 37 / 0.45);
+    background: rgb(37 37 37 / 0.5);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -235,11 +257,11 @@
 }
 
 /* ------------------------------------------------------------------
-   Motion — one orchestrated hero, quiet action feedback
+   Motion — quiet, fast, reduced-motion safe
 ------------------------------------------------------------------- */
 @keyframes hero-settle {
   from {
-    transform: scale(1.045);
+    transform: scale(1.04);
   }
   to {
     transform: scale(1);
@@ -249,7 +271,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -277,11 +299,10 @@
   }
 }
 
-/* Route settle — a short rise as each page arrives. */
 @keyframes page-settle {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -294,31 +315,31 @@
 }
 
 .hero-rise {
-  animation: rise 720ms var(--ease-soft) both;
+  animation: rise 620ms var(--ease-soft) both;
 }
 
 .hero-rise-delay-1 {
-  animation-delay: 90ms;
+  animation-delay: 80ms;
 }
 
 .hero-rise-delay-2 {
-  animation-delay: 170ms;
+  animation-delay: 150ms;
 }
 
 .hero-rise-delay-3 {
-  animation-delay: 260ms;
+  animation-delay: 220ms;
 }
 
 .hero-rise-delay-4 {
-  animation-delay: 350ms;
+  animation-delay: 290ms;
 }
 
 .animate-sheet-in {
-  animation: sheet-in 220ms var(--ease-soft) both;
+  animation: sheet-in 200ms var(--ease-soft) both;
 }
 
 .page-settle {
-  animation: page-settle 260ms var(--ease-soft) both;
+  animation: page-settle 240ms var(--ease-soft) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

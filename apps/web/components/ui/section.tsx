@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { Container } from '@/components/ui/container';
 
-type SectionTone = 'surface' | 'sage';
+type SectionTone = 'surface' | 'sage' | 'dark';
 
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   id?: string;
@@ -30,45 +30,65 @@ export function Section({
   ...props
 }: SectionProps) {
   const hasHeader = Boolean(folio || eyebrow || title || description || aside);
+  const isDark = tone === 'dark';
 
   return (
     <section
       id={id}
       className={cn(
-        'py-20 md:py-28',
-        tone === 'sage' && 'bg-brand-soft',
-        divider && 'border-line border-b',
+        'py-12 md:py-16 lg:py-20',
+        tone === 'surface' && 'bg-bg',
+        tone === 'sage' && 'bg-surface',
+        isDark && 'bg-surface-dark text-ink-dark',
+        divider && (isDark ? 'border-dark-line border-b' : 'border-line border-b'),
         className,
       )}
       {...props}
     >
       <Container className={containerClassName}>
         {hasHeader && (
-          <header className="border-line border-t pt-6">
-            <div className="grid gap-6 md:grid-cols-12 md:gap-8">
+          <header className={cn('border-t pt-5', isDark ? 'border-dark-line' : 'border-line')}>
+            <div className="grid gap-4 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-2">
                 {folio && (
                   <p
                     aria-hidden
-                    className="text-brand/35 tabular font-serif text-4xl leading-none md:text-5xl"
+                    className={cn(
+                      'tabular text-3xl font-semibold leading-none md:text-4xl',
+                      isDark ? 'text-brand/55' : 'text-line-strong',
+                    )}
                   >
                     {folio}
                   </p>
                 )}
                 {eyebrow && (
-                  <p className="text-brand mt-3 text-xs font-medium uppercase tracking-[0.18em]">
+                  <p
+                    className={cn(
+                      'mt-2 text-xs font-semibold tracking-wide',
+                      isDark ? 'text-brand' : 'text-brand-text',
+                    )}
+                  >
                     {eyebrow}
                   </p>
                 )}
               </div>
 
               <div className={cn('md:col-span-6', !folio && !eyebrow && 'md:col-start-1')}>
-                {title && <h2 className="text-title text-balance">{title}</h2>}
+                {title && (
+                  <h2 className={cn('text-title text-balance', isDark && 'text-ink-dark')}>
+                    {title}
+                  </h2>
+                )}
               </div>
 
-              <div className={cn('md:col-span-4 md:pt-2', !folio && !eyebrow && 'md:col-start-8')}>
+              <div className={cn('md:col-span-4 md:pt-1', !folio && !eyebrow && 'md:col-start-8')}>
                 {description && (
-                  <p className="text-muted text-pretty text-base leading-relaxed md:text-[17px]">
+                  <p
+                    className={cn(
+                      'text-pretty text-sm leading-relaxed md:text-[15px]',
+                      isDark ? 'text-muted-dark' : 'text-muted',
+                    )}
+                  >
                     {description}
                   </p>
                 )}
@@ -78,7 +98,7 @@ export function Section({
           </header>
         )}
 
-        <div className={cn(hasHeader && 'mt-12 md:mt-16')}>{children}</div>
+        <div className={cn(hasHeader && 'mt-8 md:mt-12')}>{children}</div>
       </Container>
     </section>
   );

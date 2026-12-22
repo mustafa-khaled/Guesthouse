@@ -116,7 +116,7 @@ function SearchResults() {
             <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {availabilityQuery.data.map((result, index) => (
                 <article key={result.roomTypeId} className="group">
-                  <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[4px]">
+                  <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[14px]">
                     <Photo
                       src={photography.suites[index % photography.suites.length]}
                       alt={result.roomTypeName || 'Suite'}
@@ -211,7 +211,7 @@ function SearchResults() {
           />
 
           <form
-            className="border-line bg-raised mx-auto mt-8 flex max-w-xl flex-col gap-3 rounded-[4px] border p-5 sm:flex-row sm:items-end"
+            className="border-line bg-raised mx-auto mt-8 flex max-w-xl flex-col gap-3 rounded-[14px] border p-5 sm:flex-row sm:items-end"
             onSubmit={(event) => {
               event.preventDefault();
               const fd = new FormData(event.currentTarget);

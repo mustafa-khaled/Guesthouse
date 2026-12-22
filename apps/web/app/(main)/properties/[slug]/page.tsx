@@ -120,7 +120,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
 
       {/* Gallery mosaic */}
       <div className="grid gap-2 md:h-[520px] md:grid-cols-[2fr_1fr] md:gap-3">
-        <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[4px] md:aspect-auto md:h-full">
+        <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[14px] md:aspect-auto md:h-full">
           <Photo
             src={heroImage}
             alt={property.name}
@@ -134,7 +134,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
           {mosaic.map((image, index) => (
             <div
               key={`${image}-${index}`}
-              className="bg-brand-soft relative overflow-hidden rounded-[4px]"
+              className="bg-brand-soft relative overflow-hidden rounded-[14px]"
             >
               <Photo
                 src={image}
@@ -222,7 +222,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
                   return (
                     <li key={getId(roomType)} className="py-6 first:pt-0">
                       <article className="grid gap-5 sm:grid-cols-[180px_1fr]">
-                        <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[4px] sm:aspect-[4/3]">
+                        <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[14px] sm:aspect-[4/3]">
                           <Photo
                             src={
                               image ||
@@ -354,11 +354,11 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
         {/* Sticky booking rail */}
         <aside className="lg:col-span-4">
           <div className="space-y-4 lg:sticky lg:top-28">
-            <div className="border-line bg-raised rounded-[4px] border p-1 shadow-[var(--shadow-soft)]">
+            <div className="border-line bg-raised rounded-[14px] border p-1 shadow-[var(--shadow-soft)]">
               <SearchBar action={`/book/${property.slug}`} compact />
             </div>
 
-            <div className="border-line rounded-[4px] border p-5">
+            <div className="border-line rounded-[14px] border p-5">
               <h2 className="font-serif text-lg leading-snug">Good to know</h2>
               <dl className="text-muted mt-4 space-y-3 text-sm">
                 {property.settings?.checkInTime && (

@@ -29,7 +29,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="focus-ring hover:text-brand underline-offset-4 transition-colors hover:underline"
+                  className="focus-ring hover:text-brand-text underline-offset-4 transition-colors hover:underline"
                 >
                   {item.label}
                 </Link>

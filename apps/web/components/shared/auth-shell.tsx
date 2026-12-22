@@ -22,15 +22,15 @@ export function AuthShell({
   quoteBy = 'Marcus T. · Horizon Suite',
 }: AuthShellProps) {
   return (
-    <div className="border-line border-b">
-      <Container className="px-0 sm:px-0 lg:px-0">
-        <div className="grid min-h-[72vh] md:grid-cols-12">
-          <div className="order-2 flex items-center px-5 py-14 sm:px-8 md:order-1 md:col-span-6 md:px-10 lg:col-span-5 lg:px-14">
+    <div className="bg-bg border-line border-b">
+      <Container className="py-8 md:py-12">
+        <div className="border-line/80 bg-surface grid min-h-[60vh] overflow-hidden rounded-[20px] border shadow-[var(--shadow-soft)] md:grid-cols-12">
+          <div className="order-2 flex items-center px-5 py-10 sm:px-8 md:order-1 md:col-span-6 lg:col-span-5 lg:px-10">
             <div className="w-full max-w-sm">
               <h1 className="text-title text-balance">{title}</h1>
-              <p className="text-muted mt-3 text-pretty text-sm leading-relaxed">{description}</p>
-              <div className="mt-8">{children}</div>
-              {footer && <div className="border-line mt-8 border-t pt-5">{footer}</div>}
+              <p className="text-muted mt-2.5 text-pretty text-sm leading-relaxed">{description}</p>
+              <div className="mt-7">{children}</div>
+              {footer && <div className="border-line mt-7 border-t pt-5">{footer}</div>}
             </div>
           </div>
 
@@ -43,12 +43,15 @@ export function AuthShell({
               sizes="(min-width: 768px) 50vw, 0vw"
               className="object-cover"
             />
-            <div aria-hidden className="absolute inset-0 bg-[rgb(34_46_37_/_0.3)]" />
-            <figure className="absolute inset-x-10 bottom-10">
-              <blockquote className="text-pretty font-serif text-2xl leading-snug text-white lg:text-3xl">
-                &ldquo;{quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-3 text-xs text-white/75">{quoteBy}</figcaption>
+            <div aria-hidden className="absolute inset-0 bg-[rgb(37_37_37_/_0.38)]" />
+            <figure className="absolute inset-x-8 bottom-8 flex gap-3.5">
+              <span aria-hidden className="bg-brand w-[3px] shrink-0 rounded-full" />
+              <div>
+                <blockquote className="text-ink-dark text-pretty text-xl font-medium leading-snug lg:text-2xl">
+                  &ldquo;{quote}&rdquo;
+                </blockquote>
+                <figcaption className="text-ink-dark/75 mt-2 text-xs">{quoteBy}</figcaption>
+              </div>
             </figure>
           </div>
         </div>

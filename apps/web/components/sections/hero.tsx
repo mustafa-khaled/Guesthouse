@@ -66,7 +66,7 @@ export function Hero() {
           </div>
 
           <div className="hero-media relative md:col-span-6 lg:col-span-7">
-            <div className="bg-brand-soft relative aspect-[4/5] overflow-hidden rounded-[4px] sm:aspect-[16/12] md:aspect-[5/5.4] lg:aspect-[4/4.6]">
+            <div className="bg-brand-soft relative aspect-[4/5] overflow-hidden rounded-[14px] sm:aspect-[16/12] md:aspect-[5/5.4] lg:aspect-[4/4.6]">
               <Photo
                 src={photography.hero}
                 alt="Sunlight falling across the garden pool at Serene Stays"
@@ -92,7 +92,7 @@ export function Hero() {
 
         <div
           id="book-panel"
-          className="hero-rise hero-rise-delay-4 border-line bg-raised mt-10 scroll-mt-28 rounded-[4px] border shadow-[var(--shadow-soft)] md:mt-14"
+          className="hero-rise hero-rise-delay-4 border-line bg-raised mt-10 scroll-mt-28 rounded-[14px] border shadow-[var(--shadow-soft)] md:mt-14"
         >
           <div
             className="border-line flex overflow-x-auto border-b px-4 md:px-6"

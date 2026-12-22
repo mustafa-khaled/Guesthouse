@@ -24,8 +24,8 @@ export interface MobileSheetProps {
 
 function SheetSection({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
-    <div className="border-line mt-8 border-t pt-6">
-      {title && <p className="text-muted mb-2 text-[10px] uppercase tracking-[0.18em]">{title}</p>}
+    <div className="border-line mt-6 border-t pt-5">
+      {title && <p className="text-muted mb-2 text-xs font-medium">{title}</p>}
       {children}
     </div>
   );
@@ -93,49 +93,41 @@ export function MobileSheet({ open, onClose }: MobileSheetProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="bg-surface animate-sheet-in fixed inset-0 z-[70] flex flex-col lg:hidden"
+      className="bg-bg animate-sheet-in fixed inset-0 z-[70] flex flex-col lg:hidden"
     >
-      <div className="border-line flex h-16 items-center justify-between border-b px-5">
-        <Link href="/" className="text-ink flex items-center gap-3" onClick={onClose}>
-          <BrandMark />
-          <span className="font-serif text-xl leading-none">{site.name}</span>
+      <div className="bg-surface-dark border-dark-line flex h-14 items-center justify-between border-b px-4 sm:px-6">
+        <Link href="/" className="text-ink-dark flex items-center gap-2.5" onClick={onClose}>
+          <BrandMark className="text-brand h-6 w-6 shrink-0" />
+          <span className="text-base font-semibold tracking-tight">{site.name}</span>
         </Link>
         <button
           type="button"
           onClick={onClose}
-          className="focus-ring border-line text-ink hover:border-brand hover:text-brand inline-flex h-12 w-12 items-center justify-center rounded-[4px] border"
+          className="focus-ring border-ink-dark/30 text-ink-dark hover:border-brand hover:text-brand inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors"
           aria-label="Close menu"
         >
-          <X aria-hidden className="h-5 w-5" strokeWidth={1.5} />
+          <X aria-hidden className="h-5 w-5" strokeWidth={1.75} />
         </button>
       </div>
 
-      <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-6">
-        <ul>
+      <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+        <ul className="divide-line divide-y">
           {guestNav.map((item) => {
             const isActive = isNavItemActive(pathname, item);
 
             return (
-              <li key={item.href} className="border-line border-b">
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={onClose}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'focus-ring flex min-h-16 items-center justify-between gap-4 py-4 font-serif text-3xl transition-colors',
-                    isActive ? 'text-brand' : 'text-ink hover:text-brand',
+                    'focus-ring flex min-h-14 items-center justify-between gap-4 py-3 text-xl font-semibold tracking-tight transition-colors',
+                    isActive ? 'text-brand-text' : 'text-ink hover:text-brand-text',
                   )}
                 >
-                  {item.label}
-                  <span
-                    aria-hidden
-                    className={cn(
-                      'tabular font-serif text-sm',
-                      isActive ? 'text-brand' : 'text-brand/30',
-                    )}
-                  >
-                    {item.folio}
-                  </span>
+                  <span>{item.label}</span>
+                  {isActive && <span aria-hidden className="bg-brand h-2 w-2 rounded-full" />}
                 </Link>
               </li>
             );
@@ -151,7 +143,12 @@ export function MobileSheet({ open, onClose }: MobileSheetProps) {
                     href={item.href}
                     onClick={onClose}
                     aria-current={isNavItemActive(pathname, item) ? 'page' : undefined}
-                    className="focus-ring text-muted hover:text-ink flex min-h-11 items-center text-sm transition-colors"
+                    className={cn(
+                      'focus-ring flex min-h-11 items-center rounded-[8px] px-2 text-sm transition-colors',
+                      isNavItemActive(pathname, item)
+                        ? 'bg-brand-soft text-ink font-medium'
+                        : 'text-muted hover:text-ink',
+                    )}
                   >
                     {item.label}
                   </Link>
@@ -179,13 +176,13 @@ export function MobileSheet({ open, onClose }: MobileSheetProps) {
           </SheetSection>
         )}
 
-        <div className="mt-8 space-y-3">
+        <div className="mt-7 space-y-2.5">
           <Button href="/search" className="w-full" onClick={onClose}>
             Check availability
           </Button>
           {!isLoading &&
             (user ? (
-              <Button variant="ghost" onClick={() => logout()} className="w-full">
+              <Button variant="secondary" onClick={() => logout()} className="w-full">
                 Sign out
               </Button>
             ) : (
@@ -196,10 +193,11 @@ export function MobileSheet({ open, onClose }: MobileSheetProps) {
         </div>
       </nav>
 
-      <div className="border-line text-muted border-t px-5 py-6 text-sm">
-        <p>{site.phone}</p>
-        <p>{site.email}</p>
-        <p className="mt-3 text-xs">{site.location}</p>
+      <div className="border-line text-muted bg-surface border-t px-4 py-4 text-xs sm:px-6">
+        <p className="text-ink font-medium">
+          {site.phone} · {site.email}
+        </p>
+        <p className="mt-1">{site.location}</p>
       </div>
     </div>
   );

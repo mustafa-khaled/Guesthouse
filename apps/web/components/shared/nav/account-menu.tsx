@@ -9,12 +9,17 @@ import { initials } from '@/lib/identity';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 
+export interface AccountMenuProps {
+  /** Use light foreground styling when placed on dark or hero-overlay headers. */
+  tone?: 'light' | 'dark';
+}
+
 /**
  * Signed-in identity chip. A disclosure, not a menu widget: the panel is plain
  * navigation, so Tab order matches reading order and Escape returns focus to
  * the chip.
  */
-export function AccountMenu() {
+export function AccountMenu({ tone = 'light' }: AccountMenuProps) {
   const { user, logout, hasRole } = useAuth();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -55,6 +60,7 @@ export function AccountMenu() {
   }, [open]);
 
   const workspaceItems = filterNavForRole(workspaceNav, hasRole);
+  const isDark = tone === 'dark';
 
   return (
     <div ref={containerRef} className="relative">
@@ -65,22 +71,31 @@ export function AccountMenu() {
         aria-controls="account-panel"
         aria-label={`Account menu for ${user?.name ?? 'your account'}`}
         onClick={() => setOpen((value) => !value)}
-        className="focus-ring border-line bg-raised hover:border-brand inline-flex h-10 items-center gap-2 rounded-[4px] border pl-1 pr-2.5 transition-colors"
+        className={cn(
+          'focus-ring inline-flex h-9 items-center gap-2 rounded-full border pl-1 pr-2.5 text-xs transition-colors',
+          isDark
+            ? 'border-ink-dark/30 bg-surface-dark/45 text-ink-dark hover:border-brand/70 hover:bg-surface-dark/70 backdrop-blur-md'
+            : 'border-line bg-raised text-ink hover:border-brand',
+        )}
       >
         <span
           aria-hidden
-          className="bg-brand-soft text-brand grid h-8 w-8 place-items-center rounded-[3px] font-serif text-xs"
+          className={cn(
+            'grid h-7 w-7 place-items-center rounded-full text-[11px] font-semibold',
+            isDark ? 'bg-brand text-ink' : 'bg-brand-soft text-brand-text',
+          )}
         >
           {initials(user?.name)}
         </span>
-        <span className="text-ink max-w-28 truncate text-sm">{user?.name || 'Account'}</span>
+        <span className="max-w-24 truncate font-medium">{user?.name || 'Account'}</span>
         <ChevronDown
           aria-hidden
           className={cn(
-            'text-muted h-3.5 w-3.5 transition-transform duration-200',
+            'h-3.5 w-3.5 transition-transform duration-200',
+            isDark ? 'text-muted-dark' : 'text-muted',
             open && 'rotate-180',
           )}
-          strokeWidth={1.5}
+          strokeWidth={1.75}
         />
       </button>
 
@@ -88,11 +103,9 @@ export function AccountMenu() {
         <div
           id="account-panel"
           ref={panelRef}
-          className="border-line bg-raised absolute right-0 top-full z-50 mt-2 w-64 rounded-[4px] border p-2 shadow-[var(--shadow-lift)]"
+          className="border-line bg-raised absolute right-0 top-full z-50 mt-2 w-60 rounded-[14px] border p-2 shadow-[var(--shadow-lift)]"
         >
-          <p className="text-muted px-3 pb-1 pt-2 text-[10px] uppercase tracking-[0.16em]">
-            Your stay
-          </p>
+          <p className="text-muted px-3 pb-1 pt-2 text-[11px] font-medium">Your stay</p>
           <ul>
             {accountNav.map((item) => {
               const isActive = isNavItemActive(pathname, item);
@@ -103,14 +116,14 @@ export function AccountMenu() {
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'focus-ring flex min-h-9 items-center justify-between rounded-[3px] px-3 text-sm transition-colors',
+                      'focus-ring flex min-h-9 items-center justify-between rounded-[8px] px-3 text-sm transition-colors',
                       isActive
-                        ? 'bg-brand-soft/60 text-ink font-medium'
-                        : 'text-muted hover:bg-surface hover:text-ink',
+                        ? 'bg-brand-soft text-ink font-medium'
+                        : 'text-muted hover:bg-bg hover:text-ink',
                     )}
                   >
                     {item.label}
-                    {isActive && <span aria-hidden className="bg-brand h-1 w-1 rounded-full" />}
+                    {isActive && <span aria-hidden className="bg-brand h-1.5 w-1.5 rounded-full" />}
                   </Link>
                 </li>
               );
@@ -119,16 +132,14 @@ export function AccountMenu() {
 
           {workspaceItems.length > 0 && (
             <>
-              <div className="border-line my-2 border-t" />
-              <p className="text-muted px-3 pb-1 pt-2 text-[10px] uppercase tracking-[0.16em]">
-                Workspace
-              </p>
+              <div className="border-line/70 my-2 border-t" />
+              <p className="text-muted px-3 pb-1 pt-1.5 text-[11px] font-medium">Workspace</p>
               <ul>
                 {workspaceItems.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="focus-ring text-muted hover:bg-surface hover:text-ink flex min-h-9 items-center rounded-[3px] px-3 text-sm transition-colors"
+                      className="focus-ring text-muted hover:bg-bg hover:text-ink flex min-h-9 items-center rounded-[8px] px-3 text-sm transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -138,13 +149,13 @@ export function AccountMenu() {
             </>
           )}
 
-          <div className="border-line my-2 border-t" />
+          <div className="border-line/70 my-2 border-t" />
           <button
             type="button"
             onClick={() => logout()}
-            className="focus-ring text-muted hover:bg-surface hover:text-ink flex min-h-9 w-full items-center gap-2 rounded-[3px] px-3 text-sm transition-colors"
+            className="focus-ring text-muted hover:bg-bg hover:text-ink flex min-h-9 w-full items-center gap-2 rounded-[8px] px-3 text-sm transition-colors"
           >
-            <LogOut aria-hidden className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <LogOut aria-hidden className="h-3.5 w-3.5" strokeWidth={1.75} />
             Sign out
           </button>
         </div>

@@ -12,9 +12,8 @@ export interface NavLinkProps {
 }
 
 /**
- * Header rail link: chapter numeral plus label, with a hairline underline that
- * marks the current section. The numeral is decorative, the label carries the
- * meaning.
+ * Compact header link inside the curved #F0EFEF center notch.
+ * Marks the active section with ink weight and a subtle camel dot indicator.
  */
 export function NavLink({ item, onNavigate, className }: NavLinkProps) {
   const pathname = usePathname();
@@ -26,25 +25,18 @@ export function NavLink({ item, onNavigate, className }: NavLinkProps) {
       onClick={onNavigate}
       aria-current={isActive ? 'page' : undefined}
       className={cn(
-        'focus-ring group inline-flex items-baseline gap-1.5 border-b-2 pb-1 text-sm transition-colors duration-200',
-        isActive
-          ? 'border-brand text-ink font-medium'
-          : 'hover:border-line-strong hover:text-ink text-muted border-transparent',
+        'focus-ring relative inline-flex h-10 items-center whitespace-nowrap px-1 text-[13.5px] transition-colors duration-200',
+        isActive ? 'text-ink font-semibold' : 'text-muted hover:text-ink font-medium',
         className,
       )}
     >
-      {item.folio && (
+      <span>{item.label}</span>
+      {isActive && (
         <span
           aria-hidden
-          className={cn(
-            'tabular font-serif text-[11px] leading-none',
-            isActive ? 'text-brand' : 'text-brand/40 group-hover:text-brand/70',
-          )}
-        >
-          {item.folio}
-        </span>
+          className="bg-brand absolute bottom-1.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full"
+        />
       )}
-      <span>{item.label}</span>
     </Link>
   );
 }

@@ -17,11 +17,23 @@ export interface PortalShellProps {
   children: React.ReactNode;
 }
 
-function Wordmark({ eyebrow }: { eyebrow: string }) {
+function Wordmark({ eyebrow, dark = false }: { eyebrow: string; dark?: boolean }) {
   return (
-    <Link href="/" className="focus-ring group block">
-      <p className="text-muted text-[10px] uppercase tracking-[0.18em]">{eyebrow}</p>
-      <p className="text-ink group-hover:text-brand mt-1 font-serif text-xl leading-none transition-colors">
+    <Link href="/" className="focus-ring group block rounded-md">
+      <p
+        className={cn(
+          'text-[10px] font-semibold uppercase tracking-[0.16em]',
+          dark ? 'text-brand' : 'text-brand-text',
+        )}
+      >
+        {eyebrow}
+      </p>
+      <p
+        className={cn(
+          'mt-0.5 text-lg font-semibold leading-none tracking-tight transition-colors',
+          dark ? 'text-ink-dark group-hover:text-brand' : 'text-ink group-hover:text-brand-text',
+        )}
+      >
         {site.name}
       </p>
     </Link>
@@ -41,7 +53,7 @@ function NavList({
 
   return (
     <nav aria-label={navLabel} className="flex-1 px-3 py-4">
-      <ul className="space-y-0.5">
+      <ul className="space-y-1">
         {items.map((item) => {
           const isActive = isNavItemActive(pathname, item);
 
@@ -52,10 +64,10 @@ function NavList({
                 onClick={onNavigate}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'focus-ring flex min-h-10 items-center rounded-[3px] border-l-2 px-3 text-sm transition-colors duration-150',
+                  'focus-ring flex min-h-10 items-center rounded-[10px] px-3 text-sm transition-colors duration-150',
                   isActive
-                    ? 'border-brand bg-brand-soft/60 text-ink font-medium'
-                    : 'text-muted hover:border-line-strong hover:text-ink border-transparent',
+                    ? 'bg-brand text-ink font-semibold'
+                    : 'text-muted hover:bg-bg hover:text-ink font-medium',
                 )}
               >
                 {item.label}
@@ -70,13 +82,13 @@ function NavList({
 
 function ShellFooter() {
   return (
-    <div className="border-line border-t px-5 py-4">
+    <div className="border-line border-t px-5 py-3.5">
       <Link
         href="/"
-        className="focus-ring text-muted hover:text-brand inline-flex items-center gap-1.5 text-xs transition-colors"
+        className="focus-ring text-muted hover:text-brand-text inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
       >
         Back to site
-        <ArrowUpRight aria-hidden className="h-3 w-3" strokeWidth={1.5} />
+        <ArrowUpRight aria-hidden className="h-3.5 w-3.5" strokeWidth={1.75} />
       </Link>
     </div>
   );
@@ -134,10 +146,10 @@ export function PortalShell({ eyebrow, navLabel, items, children }: PortalShellP
   }, [open]);
 
   return (
-    <div className="bg-surface min-h-screen lg:flex">
+    <div className="bg-bg min-h-screen lg:flex">
       {/* Desktop sidebar */}
-      <aside className="border-line bg-raised hidden w-60 shrink-0 flex-col border-r lg:sticky lg:top-0 lg:flex lg:h-screen">
-        <div className="border-line border-b px-5 py-5">
+      <aside className="border-line bg-surface hidden w-60 shrink-0 flex-col border-r lg:sticky lg:top-0 lg:flex lg:h-screen">
+        <div className="border-line border-b px-5 py-4">
           <Wordmark eyebrow={eyebrow} />
         </div>
         <NavList items={items} navLabel={navLabel} />
@@ -147,21 +159,21 @@ export function PortalShell({ eyebrow, navLabel, items, children }: PortalShellP
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile top bar */}
-        <header className="border-line bg-surface/95 sticky top-0 z-40 flex h-16 items-center justify-between border-b px-5 backdrop-blur-md lg:hidden">
-          <Wordmark eyebrow={eyebrow} />
+        <header className="bg-surface-dark border-dark-line sticky top-0 z-40 flex h-14 items-center justify-between border-b px-4 lg:hidden">
+          <Wordmark eyebrow={eyebrow} dark />
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="focus-ring border-line text-ink hover:border-brand inline-flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors"
+            className="focus-ring border-ink-dark/35 text-ink-dark hover:border-brand hover:text-brand inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors"
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="portal-menu"
           >
-            <Menu aria-hidden className="h-5 w-5" strokeWidth={1.5} />
+            <Menu aria-hidden className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </header>
 
-        <main id="main" className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <main id="main" className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {children}
         </main>
       </div>
@@ -173,17 +185,17 @@ export function PortalShell({ eyebrow, navLabel, items, children }: PortalShellP
           role="dialog"
           aria-modal="true"
           aria-label={navLabel}
-          className="bg-surface animate-sheet-in fixed inset-0 z-[70] flex flex-col lg:hidden"
+          className="bg-bg animate-sheet-in fixed inset-0 z-[70] flex flex-col lg:hidden"
         >
-          <div className="border-line flex h-16 items-center justify-between border-b px-5">
-            <Wordmark eyebrow={eyebrow} />
+          <div className="bg-surface-dark border-dark-line flex h-14 items-center justify-between border-b px-4">
+            <Wordmark eyebrow={eyebrow} dark />
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="focus-ring border-line text-ink hover:border-brand inline-flex h-11 w-11 items-center justify-center rounded-[4px] border"
+              className="focus-ring border-ink-dark/35 text-ink-dark hover:border-brand hover:text-brand inline-flex h-10 w-10 items-center justify-center rounded-full border"
               aria-label="Close menu"
             >
-              <X aria-hidden className="h-5 w-5" strokeWidth={1.5} />
+              <X aria-hidden className="h-5 w-5" strokeWidth={1.75} />
             </button>
           </div>
           <NavList items={items} navLabel={navLabel} onNavigate={() => setOpen(false)} />

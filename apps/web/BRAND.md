@@ -1,71 +1,64 @@
-# Serene Stays — Brand Sheet
+# Serene Stays — Brand & Design System
 
-The short version. Everything here is already encoded in `app/globals.css`; treat that file as the
-source of truth and this page as the reasoning.
+Source of truth: `apps/web/app/globals.css`. This page documents the rationale and rules.
 
 ## Position
 
-A garden retreat for rest and renewal. Warm, quiet, editorial — a printed hotel monograph rather
-than a booking funnel. Copy is unhurried and concrete; never luxury-vague, never salesy.
+A warm architectural hospitality retreat. Crisp, spacious where it counts, compact on mobile, and
+immediately navigable. High-contrast `#252525` bands frame light `#F0EFEF` discovery surfaces, with
+warm camel (`#C49C74`) reserved for primary actions and key highlights.
 
-## Palette — "Sandstone & Caramel"
+## Palette
 
-Light only. No dark mode, no harsh gradients.
+| Token               | CSS variable          | Hex       | Role                                      |
+| ------------------- | --------------------- | --------- | ----------------------------------------- |
+| Canvas (default bg) | `--bg`                | `#F0EFEF` | Default app background, curved notch fill |
+| Surface             | `--surface`           | `#F6F6F6` | Soft panels, cards, subtle light bands    |
+| Surface raised      | `--surface-raised`    | `#FFFFFF` | Inputs, popovers, elevated cards          |
+| Surface dark        | `--surface-dark`      | `#252525` | Inner header rail, dark editorial bands   |
+| Surface dark deep   | `--surface-dark-deep` | `#1E1E1E` | Footer base for subtle depth step         |
+| Brand               | `--brand`             | `#C49C74` | Primary CTA fill, icons, dark-band text   |
+| Brand deep          | `--brand-deep`        | `#B0885E` | Hover / pressed brand                     |
+| Brand soft          | `--brand-soft`        | `#EFE8E0` | Warm highlight blocks, placeholders       |
+| Brand text          | `--brand-text`        | `#885B2D` | Accessible brand text/links on light bg   |
+| Ink                 | `--ink`               | `#252525` | Headings, body copy, text on `--brand`    |
+| Ink muted           | `--ink-muted`         | `#66605A` | Secondary copy, captions on light bg      |
+| Ink on dark         | `--ink-on-dark`       | `#F6F6F6` | Headings and copy on `#252525`            |
+| Ink muted on dark   | `--ink-muted-on-dark` | `#C9BEB3` | Secondary copy on `#252525`               |
+| Line                | `--line`              | `#CCCCCC` | Hairlines, borders, inactive dots         |
+| Line strong         | `--line-strong`       | `#C9BEB3` | Hover borders, warm rules, arrow buttons  |
 
-| Token              | Hex       | Role                                    |
-| ------------------ | --------- | --------------------------------------- |
-| `--surface`        | `#F6F6F6` | Page background (ash white)             |
-| `--surface-raised` | `#FFFFFF` | Cards, inputs, anything lifted (paper)  |
-| `--brand`          | `#C49C74` | Primary actions, CTA (warm camel/sand)  |
-| `--brand-deep`     | `#B0885E` | Hover / pressed brand                   |
-| `--brand-soft`     | `#F5EFE8` | Quiet highlight blocks, selected states |
-| `--brand-text`     | `#885B2D` | Accessible brand text for links         |
-| `--ink`            | `#252525` | Headings and primary copy (charcoal)    |
-| `--ink-muted`      | `#6E6862` | Secondary copy, labels (warm graphite)  |
-| `--line`           | `#CCCCCC` | Hairline dividers and borders (silver)  |
-| `--line-strong`    | `#C9BEB3` | Hover borders, warm rules (sandstone)   |
+### Accessibility rules
 
-Status colours (`--success`, `--warning`, `--danger`, `--info`) each ship with a `*-tint` partner
-for badge backgrounds. Body copy on ash white is `#252525` (~14.2:1); muted copy is `#6E6862` (~5.1:1);
-primary buttons are charcoal on warm camel (~6.1:1, WCAG AA).
+- Primary button text is always `#252525` on `#C49C74` (**6.10:1**, WCAG AA). Never use white text
+  on `#C49C74` (2.51:1).
+- On light backgrounds (`#F0EFEF`, `#F6F6F6`, `#FFFFFF`), use `--brand-text` (`#885B2D`, **5.11:1**)
+  for prices, eyebrows, and links — reserve `--brand` (`#C49C74`) for fills, icons, borders, and
+  text on `#252525` dark bands (**6.10:1**).
 
-## Type
+## Typography
 
-Self-hosted, latin subset, in `public/fonts/`.
+- **Primary (display + UI):** Instrument Sans 400/500/600 (self-hosted in `public/fonts`).
+- Headings use tight tracking (`-0.02em` to `-0.038em`) and optional two-tone hierarchy
+  (`text-ink` lead word + `text-muted` trailing phrase).
+- Numbers use `.tabular` for aligned prices, ratings, and dates.
 
-- **Display — Newsreader** (400/500, italic available). Headings are measured, never bold.
-  `--text-display` for the hero, `--text-title` for page titles, `--text-heading` for sections.
-- **UI — Instrument Sans** (400/500/600). Body, labels, tables, buttons.
-- **Numbers** use `.tabular` so prices and dates align in columns.
+## Shape, spacing, depth
 
-## Spacing, shape, depth
+- **Canvas:** `#F0EFEF` everywhere by default.
+- **Border radius:** `16px` cards, `10px` buttons/inputs/selects, `8px` compact controls,
+  `9999px` pill CTAs, badges, rating tags, carousel arrows, and dots.
+- **Spacing:** Compact rhythm — `py-12 md:py-16 lg:py-20` sections; `px-4 sm:px-6 lg:px-10` gutters;
+  `min-h-11` (44px) controls with `text-base sm:text-sm` inputs to prevent iOS Safari zoom.
+- **Shadows:** `--shadow-soft` for resting cards, `--shadow-lift` on hover, subtle drop shadow
+  under the curved header notch.
 
-- 8px baseline: 4, 8, 12, 16, 24, 32, 48, 64, 80, 96.
-- Section rhythm: `py-20` mobile, `md:py-28` desktop.
-- Radius is 4px everywhere (`--radius`). Nothing pill-shaped.
-- Shadows are barely there: `--shadow-soft` for cards, `--shadow-lift` on hover only.
-- Sections share one surface and are separated by hairlines, not alternating fills.
+## Signature chrome
 
-## Signature
-
-**Chapter folios.** Sections are numbered 01–08 in large Newsreader numerals sitting on a hairline,
-replacing the uppercase eyebrow that every hotel site uses. The number is `aria-hidden`; the real
-heading carries the meaning. Guest-facing and portal screens use an em dash (`—`) in the same slot
-so the language stays consistent without pretending a page has chapters.
-
-**One orchestrated motion moment:** the hero image settles from a 1.04 scale over 900ms. Everything
-else is 150–250ms ease-out. `prefers-reduced-motion` disables all of it, and no content waits on an
-animation to become visible.
-
-## Voice
-
-Plain sentences, second person, no exclamation marks. Name the thing ("Garden spa", "Horizon Suite")
-instead of describing its aura. Empty states tell the guest what will appear and when.
-
-## Do not
-
-- Cream + terracotta, near-black + acid accent, purple gradients.
-- Identical rounded cards in a row; vary with hairlines, offsets, and image ratios.
-- An ALL-CAPS eyebrow above every heading (use the folio).
-- Colouring one word of every headline.
-- Pill buttons, gold accents, glassmorphism, dark mode.
+- **Single unified curved-notch header** (`components/sections/navbar.tsx`): 60px desktop / 56px
+  mobile. Transparent overlay with top scrim on `/` hero, compact `#252525` rail on scrolled `/` and
+  every inner page — always carrying the exact non-distorting `#F0EFEF` curved center notch on `lg+`
+  and opening the accessible focus-trapped `MobileSheet` below `lg`.
+- **Unified dark footer** (`components/sections/footer.tsx`): `#1E1E1E`/`#252525` band with brand
+  CTA, underline newsletter input + `#C49C74` arrow button, `#C49C74` column titles, and Lucide
+  icons.

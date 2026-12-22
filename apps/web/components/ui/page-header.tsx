@@ -28,37 +28,40 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        'border-line flex flex-col gap-6 border-b pb-8 md:flex-row md:items-end md:justify-between',
+        'border-line flex flex-col gap-5 border-b pb-6 md:flex-row md:items-end md:justify-between',
         className,
       )}
     >
       <div className="min-w-0">
         {breadcrumb && breadcrumb.length > 0 ? (
-          <Breadcrumb items={breadcrumb} className="mb-5" />
+          <Breadcrumb items={breadcrumb} className="mb-4" />
         ) : (
           backHref && (
             <Link
               href={backHref}
-              className="focus-ring text-muted hover:text-brand mb-5 inline-flex items-center gap-2 text-sm transition-colors"
+              className="focus-ring text-muted hover:text-brand-text mb-4 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
             >
-              <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.5} />
+              <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.75} />
               {backLabel}
             </Link>
           )
         )}
         {folio && (
-          <p aria-hidden className="text-brand/35 tabular mb-2 font-serif text-2xl leading-none">
+          <p
+            aria-hidden
+            className="text-brand-text tabular mb-1.5 text-xs font-semibold tracking-wider"
+          >
             {folio}
           </p>
         )}
         <h1 className="text-title text-balance">{title}</h1>
         {description && (
-          <p className="text-muted mt-3 max-w-2xl text-pretty text-base leading-relaxed">
+          <p className="text-muted mt-2 max-w-2xl text-pretty text-sm leading-relaxed sm:text-[15px]">
             {description}
           </p>
         )}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-3">{actions}</div>}
+      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2.5">{actions}</div>}
     </div>
   );
 }

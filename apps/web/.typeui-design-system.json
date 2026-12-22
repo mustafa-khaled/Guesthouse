@@ -1,10 +1,10 @@
 {
-  "slug": "sandstone-caramel",
-  "name": "Sandstone & Caramel — Refine",
+  "slug": "warm-architectural",
+  "name": "Serene Stays — Warm Architectural",
   "variant": "registry",
-  "description": "Warm editorial luxury hotel system: ash white and pure white surfaces, warm camel sand accent, architectural charcoal typography, Newsreader display over Instrument Sans UI, hairline sections, chapter folios.",
+  "description": "Modern warm architectural hotel system: #F0EFEF canvas, #F6F6F6 soft panels, #CCCCCC hairlines, #252525 charcoal ink & dark bands, #C9BEB3 sandstone accents, #C49C74 camel CTAs, Instrument Sans typography, rounded cards, compact curved-notch header.",
   "brandSheet": "apps/web/BRAND.md",
   "tokens": "apps/web/app/globals.css",
-  "fonts": ["Newsreader", "Instrument Sans"],
-  "modes": ["light"]
+  "fonts": ["Instrument Sans"],
+  "modes": ["light", "dark-bands"]
 }

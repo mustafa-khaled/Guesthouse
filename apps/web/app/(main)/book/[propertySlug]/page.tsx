@@ -107,7 +107,7 @@ function Panel({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className="border-line bg-raised rounded-[4px] border shadow-[var(--shadow-soft)]">
+    <section className="border-line bg-raised rounded-[14px] border shadow-[var(--shadow-soft)]">
       <header className="border-line border-b px-5 py-5 md:px-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -415,7 +415,7 @@ function BookPage() {
                     aria-checked={isSelected}
                     onClick={() => setSelectedRoom(room)}
                     className={cn(
-                      'focus-ring flex w-full items-start justify-between gap-4 rounded-[4px] border p-4 text-left transition-colors duration-200',
+                      'focus-ring flex w-full items-start justify-between gap-4 rounded-[14px] border p-4 text-left transition-colors duration-200',
                       isSelected
                         ? 'border-brand bg-brand-soft/50'
                         : 'border-line hover:border-line-strong',
@@ -755,7 +755,7 @@ function BookPage() {
 
         {step === 'confirmation' && booking && (
           <Panel title="You are booked." description="A confirmation is on its way to your inbox.">
-            <div className="border-line bg-brand-soft/40 rounded-[4px] border p-5">
+            <div className="border-line bg-brand-soft/40 rounded-[14px] border p-5">
               <p className="text-muted text-xs uppercase tracking-[0.14em]">Confirmation number</p>
               <p className="tabular mt-1 font-serif text-2xl">
                 {booking.confirmationNumber || getId(booking)}

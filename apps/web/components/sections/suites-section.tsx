@@ -29,7 +29,7 @@ function StayTile({
   return (
     <Link href={href} className="focus-ring group block">
       <div
-        className={`bg-brand-soft relative overflow-hidden rounded-[4px] ${imageClassName ?? 'aspect-[16/10]'}`}
+        className={`bg-brand-soft relative overflow-hidden rounded-[14px] ${imageClassName ?? 'aspect-[16/10]'}`}
       >
         <Photo
           src={image}

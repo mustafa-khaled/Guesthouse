@@ -39,11 +39,11 @@ export function SearchBar({
   }
 
   return (
-    <Card className="p-5 md:p-6">
+    <Card className="p-4 md:p-5">
       <form
         onSubmit={handleSubmit}
         className={cn(
-          'grid gap-4',
+          'grid gap-3',
           compact
             ? 'grid-cols-1'
             : 'sm:grid-cols-2 lg:grid-cols-[1fr_1fr_0.65fr_0.65fr_auto] lg:items-end',

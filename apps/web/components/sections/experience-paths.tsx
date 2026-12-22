@@ -28,7 +28,7 @@ export function ExperiencePaths() {
             className={cn('group', index === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-24')}
           >
             <Link href={path.href} className="focus-ring block">
-              <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[4px]">
+              <div className="bg-brand-soft relative aspect-[4/3] overflow-hidden rounded-[14px]">
                 <Photo
                   src={path.image}
                   alt="A quiet moment at Serene Stays"

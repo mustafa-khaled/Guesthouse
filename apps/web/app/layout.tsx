@@ -19,21 +19,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f6f6f6',
+  themeColor: '#f0efef',
   colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-bg">
       <head>
-        <link
-          rel="preload"
-          href="/fonts/newsreader-latin.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         <link
           rel="preload"
           href="/fonts/instrument-sans-latin.woff2"
@@ -42,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin="anonymous"
         />
       </head>
-      <body className="bg-surface text-ink min-h-screen antialiased">
+      <body className="bg-bg text-ink min-h-screen antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

@@ -59,10 +59,7 @@ function Carousel({
   const [canScrollNext, setCanScrollNext] = React.useState(false);
 
   const onSelect = React.useCallback((api: CarouselApi) => {
-    if (!api) {
-      return;
-    }
-
+    if (!api) return;
     setCanScrollPrev(api.canScrollPrev());
     setCanScrollNext(api.canScrollNext());
   }, []);
@@ -89,24 +86,17 @@ function Carousel({
   );
 
   React.useEffect(() => {
-    if (!api || !setApi) {
-      return;
-    }
-
+    if (!api || !setApi) return;
     setApi(api);
   }, [api, setApi]);
 
   React.useEffect(() => {
-    if (!api) {
-      return;
-    }
-
+    if (!api) return;
     onSelect(api);
     api.on('reInit', onSelect);
     api.on('select', onSelect);
-
     return () => {
-      api?.off('select', onSelect);
+      api.off('select', onSelect);
     };
   }, [api, onSelect]);
 
@@ -114,7 +104,7 @@ function Carousel({
     <CarouselContext.Provider
       value={{
         carouselRef,
-        api: api,
+        api,
         opts,
         orientation: orientation || (opts?.axis === 'y' ? 'vertical' : 'horizontal'),
         scrollPrev,
@@ -173,14 +163,14 @@ function CarouselPrevious({ className, ...props }: React.ButtonHTMLAttributes<HT
     <button
       type="button"
       className={cn(
-        'border-ds-border bg-ds-background text-ds-text hover:bg-ds-surface inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors disabled:pointer-events-none disabled:opacity-50',
+        'focus-ring border-line bg-raised text-ink hover:bg-brand hover:border-brand inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors disabled:pointer-events-none disabled:opacity-40',
         className,
       )}
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft className="h-4 w-4" />
+      <ArrowLeft aria-hidden className="h-4 w-4" strokeWidth={1.8} />
       <span className="sr-only">Previous slide</span>
     </button>
   );
@@ -193,14 +183,14 @@ function CarouselNext({ className, ...props }: React.ButtonHTMLAttributes<HTMLBu
     <button
       type="button"
       className={cn(
-        'border-ds-border bg-ds-background text-ds-text hover:bg-ds-surface inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors disabled:pointer-events-none disabled:opacity-50',
+        'focus-ring border-line bg-raised text-ink hover:bg-brand hover:border-brand inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors disabled:pointer-events-none disabled:opacity-40',
         className,
       )}
       disabled={!canScrollNext}
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight className="h-4 w-4" />
+      <ArrowRight aria-hidden className="h-4 w-4" strokeWidth={1.8} />
       <span className="sr-only">Next slide</span>
     </button>
   );

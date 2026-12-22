@@ -17,12 +17,12 @@ export function PackageTiers({ className }: PackageTiersProps) {
         <article
           key={pkg.name}
           className={cn(
-            'border-line flex flex-col rounded-[4px] border p-6',
+            'border-line flex flex-col rounded-[14px] border p-6',
             pkg.highlighted && 'bg-brand-soft/55',
           )}
         >
           {pkg.highlighted && (
-            <span className="bg-brand text-ink mb-4 inline-flex self-start rounded-[3px] px-2 py-0.5 text-[11px] font-medium">
+            <span className="bg-brand text-ink mb-4 inline-flex self-start rounded-full px-2 py-0.5 text-[11px] font-medium">
               Recommended
             </span>
           )}

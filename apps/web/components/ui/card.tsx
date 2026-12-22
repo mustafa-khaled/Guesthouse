@@ -1,12 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const cardVariants = cva('rounded-[4px] border', {
+const cardVariants = cva('rounded-[16px] border', {
   variants: {
     tone: {
-      paper: 'border-line bg-raised',
-      tint: 'border-line bg-brand-soft/60',
-      sage: 'border-line bg-brand-soft',
+      paper: 'border-line/80 bg-raised',
+      tint: 'border-line/80 bg-surface',
+      sage: 'border-line/80 bg-brand-soft',
       plain: 'border-line bg-transparent',
     },
     elevation: {
@@ -33,11 +33,16 @@ export function Card({ className, tone, elevation, tint, ...props }: CardProps) 
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col gap-2 p-6 pb-4', className)} {...props} />;
+  return <div className={cn('flex flex-col gap-1.5 p-5 pb-3', className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('text-ink font-serif text-xl leading-snug', className)} {...props} />;
+  return (
+    <h3
+      className={cn('text-ink text-lg font-semibold leading-snug tracking-tight', className)}
+      {...props}
+    />
+  );
 }
 
 export function CardDescription({
@@ -48,9 +53,9 @@ export function CardDescription({
 }
 
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-6 pt-0', className)} {...props} />;
+  return <div className={cn('p-5 pt-0', className)} {...props} />;
 }
 
 export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex items-center gap-3 p-6 pt-0', className)} {...props} />;
+  return <div className={cn('flex items-center gap-3 p-5 pt-0', className)} {...props} />;
 }

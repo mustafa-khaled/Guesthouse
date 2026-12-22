@@ -36,12 +36,12 @@ export function Alert({ className, variant = 'info', title, children, ...props }
   return (
     <div
       role={config.role}
-      className={cn('flex gap-3 rounded-[4px] border p-4 text-sm', config.className, className)}
+      className={cn('flex gap-3 rounded-[12px] border p-4 text-sm', config.className, className)}
       {...props}
     >
       <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
       <div className="min-w-0 space-y-1">
-        {title && <p className="font-medium">{title}</p>}
+        {title && <p className="font-semibold">{title}</p>}
         {children && <div className="leading-relaxed">{children}</div>}
       </div>
     </div>

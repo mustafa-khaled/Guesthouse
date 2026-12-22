@@ -30,28 +30,30 @@ export function formatStatLabel(key: string) {
 }
 
 /**
- * Hairline metric grid shared by the staff and admin dashboards.
- *
- * Callers pass an explicit list rather than a raw payload: dashboard responses
- * are nested (`{ today: { arrivals } }`), so mapping keys to metrics is a
- * decision the screen has to make — and it keeps currency and percentage
- * formatting next to the number it belongs to.
- *
- * Rules live on the cells with a single left rule on the wrapper, so a partly
- * filled last row ends cleanly instead of trailing a border into empty space.
+ * Rounded surface metric grid shared by the staff and admin dashboards.
  */
 export function StatGrid({ items, columns = 4, className }: StatGridProps) {
   if (items.length === 0) return null;
 
   return (
-    <dl className={cn('border-line flex flex-wrap border-l', className)}>
+    <dl
+      className={cn(
+        'border-line bg-raised flex flex-wrap overflow-hidden rounded-[16px] border shadow-[var(--shadow-soft)]',
+        className,
+      )}
+    >
       {items.map((item) => (
         <div
           key={item.label}
-          className={cn('border-line border-b border-r border-t px-5 py-5', widthClasses[columns])}
+          className={cn(
+            'border-line/70 border-b border-r px-4 py-4 sm:px-5',
+            widthClasses[columns],
+          )}
         >
-          <dt className="text-muted text-xs tracking-wide">{item.label}</dt>
-          <dd className="text-ink tabular mt-1.5 font-serif text-2xl leading-none">{item.value}</dd>
+          <dt className="text-muted text-xs font-medium">{item.label}</dt>
+          <dd className="text-ink tabular mt-1 text-2xl font-semibold leading-none tracking-tight">
+            {item.value}
+          </dd>
         </div>
       ))}
     </dl>

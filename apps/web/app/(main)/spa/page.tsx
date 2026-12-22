@@ -42,7 +42,7 @@ export default function SpaPage() {
 
       <div className="mt-12 grid gap-10 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[4px]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
             <Photo
               src={photography.spa}
               alt="Warm spa stones, folded linen, and eucalyptus at the garden spa"

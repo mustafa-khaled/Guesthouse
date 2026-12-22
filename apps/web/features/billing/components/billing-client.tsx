@@ -88,7 +88,7 @@ export function BillingClient() {
                 return (
                   <li key={id} className="flex flex-wrap items-center justify-between gap-3 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="border-line text-brand flex h-9 w-14 items-center justify-center rounded-[3px] border text-[10px] uppercase tracking-[0.1em]">
+                      <span className="border-line text-brand flex h-9 w-14 items-center justify-center rounded-full border text-[10px] uppercase tracking-[0.1em]">
                         {card.brand}
                       </span>
                       <div>
