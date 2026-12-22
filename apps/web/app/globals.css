@@ -180,7 +180,12 @@
   h5,
   h6 {
     color: var(--ink);
-    font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family:
+      'Instrument Sans',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      sans-serif;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
